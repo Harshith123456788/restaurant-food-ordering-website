@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Menu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<nav class="navbar">
+<a href="/">Home</a>
+<a href="/menu">Menu</a>
+<a href="/cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<h1 class="menu-title">Our Menu</h1>
+
+<input type="text" id="searchInput" placeholder="Search food..." onkeyup="searchFood()" style="padding:10px; width:250px; margin:20px;">
+
+<a href="/cart">
+<button>View Cart</button>
+</a>
+
+<!-- Starters -->
+<h2 class="category">⭐  Veg Starters</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/pannertikka.jpg') }}">
+<h3>Paneer Tikka</h3>
+<p>₹180</p>
+<button onclick="addToCart('Paneer Tikka',180)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/vegmanch.jpg') }}">
+<h3>Mushroom Manchurian</h3>
+<p>₹170</p>
+<button onclick="addToCart('Mushroom Manchurian',170)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/65.jpg') }}">
+<h3>Gobi Manchurian</h3>
+<p>₹210</p>
+<button onclick="addToCart('Gobi Manchurian',210)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/babycorn.jpg') }}">
+<h3>Babycorn Manchurian</h3>
+<p>₹240</p>
+<button onclick="addToCart('Babycorn Manchurian',240)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/chilli.webp') }}">
+<h3>Chilli Paneer</h3>
+<p>₹260</p>
+<button onclick="addToCart('Chilli Paneer',260)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/pakora.webp') }}">
+<h3>Veg Pakora</h3>
+<p>₹120</p>
+<button onclick="addToCart('VEg pakora',120)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/spring.jpg') }}">
+<h3>Spring Rolls</h3>
+<p>₹140</p>
+<button onclick="addToCart('Spring Rolls',140)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/fry.jpg') }}">
+<h3>Corn fry</h3>
+<p>₹170</p>
+<button onclick="addToCart('Corn fry',170)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/kadai.jpg') }}">
+<h3>Paneer kadai</h3>
+<p>₹260</p>
+<button onclick="addToCart('Paneer kadai',260)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/fries.jpg') }}">
+<h3>French Fries</h3>
+<p>₹120</p>
+<button onclick="addToCart('French Fries',120)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/soup.png') }}">
+<h3>Veg Soup</h3>
+<p>₹120</p>
+<button onclick="addToCart('Veg Soup',120)">Order Now</button>
+</div>
+
+
+</div>
+
+<!-- Non veg Starters -->
+<h2 class="category">⭐ Non-Veg Starters</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/ChickenTikka.jpg') }}">
+<h3>Chicken Tikka</h3>
+<p>₹280</p>
+<button onclick="addToCart('Chicken Tikka',280)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/ChickenManchurian.webp') }}">
+<h3>Chicken Manchurian</h3>
+<p>₹220</p>
+<button onclick="addToCart('Chicken Manchurian',220)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/chicken65.jpg') }}">
+<h3>Chicken 65</h3>
+<p>₹260</p>
+<button onclick="addToCart('Chicken 65',260)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/lollipop.jpg') }}">
+<h3>Chicken lollipop</h3>
+<p>₹240</p>
+<button onclick="addToCart('Chicken lollipop',240)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/TandooriChicken.jpg') }}">
+<h3>Tandoori Chicken</h3>
+<p>₹480</p>
+<button onclick="addToCart('Tandoori Chicken',480)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/wings.avif') }}">
+<h3>Chicken wings</h3>
+<p>₹210</p>
+<button onclick="addToCart('Chicken wings',210)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/FishFry.jpg') }}">
+<h3>Fish Fry</h3>
+<p>₹250</p>
+<button onclick="addToCart('Fish Fry',250)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename= 'images/Fish Fingers.jpg') }}">
+<h3>Fish Fingers</h3>
+<p>₹260</p>
+<button onclick="addToCart('Fish Fingers',260)">Order Now</button>
+</div>
+
+</div>
+
+
+<!-- Italian -->
+<h2 class="category">🍝 Italian</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/pizza.jpg') }}">
+<h3>Pizza</h3>
+<p>₹285</p>
+<button onclick="addToCart('pizza',285)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/pasta.jpg') }}">
+<h3>Pasta</h3>
+<p>₹179</p>
+<button onclick="addToCart('pasta',179)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Mushroom Risotto.avif') }}">
+<h3>Mushroom Risotto</h3>
+<p>₹589</p>
+<button onclick="addToCart('Mushroom Risotto',589)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Fettuccine Alfredo.jpg') }}">
+<h3>Fettuccine Alfredo</h3>
+<p>₹489</p>
+<button onclick="addToCart('Fettuccine Alfredo',489)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Lasagna.jpeg') }}">
+<h3>Lasagna</h3>
+<p>₹600</p>
+<button onclick="addToCart('Lasagna',)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Tiramisu.jpeg') }}">
+<h3>Tiramisu</h3>
+<p>₹299</p>
+<button onclick="addToCart('Tiramisu',299)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Chicken Parmesan.avif') }}">
+<h3>Chicken Parmesan</h3>
+<p>₹460</p>
+<button onclick="addToCart('Chicken Parmesan',460)">Order Now</button>
+</div>
+</div>
+
+<!-- South indian dishes -->
+<h2 class="category">South Indian dishes</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Masala Dosa.avif') }}">
+<h3>Masala Dosa</h3>
+<p>₹140</p>
+<button onclick="addToCart('Masala Dosa',140)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Plain Dosa.jpg') }}">
+<h3>Plain Dosa</h3>
+<p>₹110</p><button onclick="addToCart('Plain Dosa',110)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Uttapam.webp') }}">
+<h3>Uttapam</h3>
+<p>₹125</p>
+<button onclick="addToCart('Uttapam',125)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Idli Sambar.jpeg') }}">
+<h3>Idli Sambar</h3>
+<p>₹160</p>
+<button onclick="addToCart('Idli Sambar',160)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Medu Vada.jpg') }}">
+<h3>Medu Vada</h3>
+<p>₹70</p>
+<button onclick="addToCart('Medu vada',70)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/South Indian Meals (Rice, Sambar, Rasam, Poriyal).jpg') }}">
+<h3>South Indian Meals</h3>
+<p>₹240</p>
+<button onclick="addToCart('SIM',240)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Pongal.jpg') }}">
+<h3>Pongal</h3>
+<p>₹120</p>
+<button onclick="addToCart('Pongal',120)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Lemon Rice.jpeg') }}">
+<h3>Lemon Rice</h3>
+<p>₹115</p>
+<button onclick="addToCart('Lemon Rice',115)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Curd Rice.webp') }}">
+<h3>Curd Rice</h3>
+<p>₹110</p>
+<button onclick="addToCart('Curd Rice',110)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Bisi Bele Bath.jpg') }}">
+<h3>Bisi Bele Bath</h3>
+<p>₹160</p>
+<button onclick="addToCart('Bisi Bele Bath',160)">Order Now</button>
+</div>
+
+
+</div>
+
+<!-- North indian dishes -->
+<h2 class="category">North Indian dishes</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Chole Bhature.png') }}">
+<h3>Chole Bhature</h3>
+<p>₹210</p>
+<button onclick="addToCart('Chole Bhature',210)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Rajma Chawal.jpg') }}">
+<h3>Rajma Chawal</h3>
+<p>₹160</p>
+<button onclick="addToCart('Rajma Chawal',160)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Naan with Curry.webp') }}">
+<h3>Butter Naan</h3>
+<p>₹120</p>
+<button onclick="addToCart('Butter Naan',120)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/North Indian Thali.jpg') }}">
+<h3>North Indian Thali</h3>
+<p>₹260</p>
+<button onclick="addToCart('NIT',260)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Dal Makhani.webp') }}">
+<h3>Dal Makhani</h3>
+<p>₹165</p>
+<button onclick="addToCart('Dal Makhani',165)">Order Now</button>
+</div>
+
+</div>
+
+<!-- Deserts -->
+<h2 class="category">Deserts</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Cheesecake.webp') }}">
+<h3>Cheesecake</h3>
+<p>₹176</p>
+<button onclick="addToCart('cheesecake',176)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Chocolate Cake.avif') }}">
+<h3>Chocolate Cake</h3>
+<p>₹285</p>
+<button onclick="addToCart('Chocolate Cake',285)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Chocolate Brownie.jpeg') }}">
+<h3>Chocolate Brownie</h3>
+<p>₹266</p>
+<button onclick="addToCart('Chocolate Brownie',266)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Gulab Jamun.jpg') }}">
+<h3>Gulab Jamun</h3>
+<p>₹146</p>
+<button onclick="addToCart('Gulab Jamun',146)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Jalebi.webp') }}">
+<h3>Jalebi</h3>
+<p>₹116</p>
+<button onclick="addToCart('Jalebi',116)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Rasmalai.webp') }}">
+<h3>Rasmalai</h3>
+<p>₹144</p>
+<button onclick="addToCart('Rasmalai',140)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Kheer.webp') }}">
+<h3>Kheer</h3>
+<p>₹150</p>
+<button onclick="addToCart('Kheer',150)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Falooda.jpg') }}">
+<h3>Falooda</h3>
+<p>₹189</p>
+<button onclick="addToCart('Falooda',189)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Vanilla Ice Cream.jpg') }}">
+<h3>Vanilla Ice Cream</h3>
+<p>₹177</p>
+<button onclick="addToCart('Vanilla Ice Cream',177)">Order Now</button>
+</div>
+
+</div>
+
+<!-- 🥤 Beverages -->
+<h2 class="category">🥤 Beverages</h2>
+
+<div class="menu-container">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Mango Lassi.jpg') }}">
+<h3>Mango Lassi</h3>
+<p>₹110</p>
+<button onclick="addToCart('Mango Lassi',110)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Cold Coffee.webp') }}">
+<h3>Cold Coffee</h3>
+<p>₹115</p>
+<button onclick="addToCart('Cold Coffee',110)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Fresh Lime Soda.jpg') }}">
+<h3>Fresh Lime Soda</h3>
+<p>₹75</p>
+<button onclick="addToCart('Fresh Lime Soda',75)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Fruit Juice.jpg') }}">
+<h3>Fruit Juice</h3>
+<p>₹85</p>
+<button onclick="addToCart('Fruit Juice',85)">Order Now</button>
+</div>
+
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Masala Chai.webp') }}">
+<h3>Masala Chai</h3>
+<p>₹40</p>
+<button onclick="addToCart('Masala Chai',40)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Green Tea.jpg') }}">
+<h3>Green Tea</h3>
+<p>₹60</p>
+<button onclick="addToCart('Green Tea',60)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Soft Drinks.jpg') }}">
+<h3>Soft Drinks</h3>
+<p>₹160</p>
+<button onclick="addToCart('Soft Drinks',160)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Lemon Tea.jpg') }}">
+<h3>Lemon Tea</h3>
+<p>₹35</p>
+<button onclick="addToCart('Lemon Tea',35)">Order Now</button>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/Iced Tea.jpg') }}">
+<h3>Iced Tea</h3>
+<p>₹80</p>
+<button onclick="addToCart('Iced Tea',80)">Order Now</button>
+</div>
+
+</div>
+
+<script>
+
+function addToCart(name, price){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+let item = cart.find(i => i.name === name)
+
+if(item){
+    item.qty += 1
+}else{
+    cart.push({
+        name: name,
+        price: price,
+        qty: 1
+    })
+}
+
+localStorage.setItem("cart", JSON.stringify(cart))
+
+alert(name + " added to cart")
+
+}
+
+</script>
+
+
+</body>
+
+
+

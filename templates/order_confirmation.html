@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Confirmation</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+<a href="/">Home</a>
+<a href="/menu">Menu</a>
+<a href="/cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="confirmation-box">
+
+<h1>Order Confirmed ✅</h1>
+
+<p>Your food is being prepared.
+
+Order ID: #1024
+Your food will arrive in 30 minutes.
+</p>
+
+<p>Thank you for ordering from <b>Harshith Food Delivery</b>.</p>
+
+<a href="/menu">
+<button>Order More Food</button>
+</a>
+
+</div>
+
+<script>
+
+function placeOrder(e){
+
+e.preventDefault()
+
+localStorage.removeItem("cart")
+
+window.location.href="/confirmation"
+
+}
+
+</script>
+
+<a href="/menu">
+<button>Order More Food</button>
+</a>
+
+<a href="/">
+<button>Go to Home</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+.cart-table{
+width:70%;
+margin:20px auto;
+border-collapse:collapse;
+background:white;
+}
+
+.cart-table th,
+.cart-table td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+.qty-btn{
+padding:4px 8px;
+margin:0 5px;
+background:#ff5733;
+color:white;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+.action-btn{
+background:#ff5733;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.buttons{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<a href="/menu">
+<button class="action-btn">Back to Menu</button>
+</a>
+
+<table class="cart-table">
+
+<tr>
+<th>Food Item</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Action</th>
+</tr>
+
+<tbody id="cart-items"></tbody>
+
+</table>
+
+<h2 id="total"></h2>
+
+<div class="buttons">
+
+<button class="action-btn" onclick="clearCart()">Clear Cart</button>
+
+<a href="/checkout">
+<button class="action-btn">Checkout</button>
+</a>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+let cartTable = document.getElementById("cart-items")
+
+let total = 0
+
+function displayCart(){
+
+cartTable.innerHTML = ""
+
+total = 0
+
+cart.forEach((item,index)=>{
+
+cartTable.innerHTML += `
+<tr>
+
+<td>${item.name}</td>
+
+<td>₹${item.price}</td>
+
+<td>
+<button class="qty-btn" onclick="decreaseQty(${index})">-</button>
+${item.qty}
+<button class="qty-btn" onclick="increaseQty(${index})">+</button>
+</td>
+
+<td>
+<button class="action-btn" onclick="removeItem(${index})">Remove</button>
+</td>
+
+</tr>
+`
+
+total += item.price * item.qty
+
+})
+
+document.getElementById("total").innerText = "Total Price: ₹" + total
+
+}
+
+function increaseQty(index){
+
+cart[index].qty++
+
+localStorage.setItem("cart", JSON.stringify(cart))
+
+displayCart()
+
+}
+
+function decreaseQty(index){
+
+if(cart[index].qty > 1){
+cart[index].qty--
+}else{
+cart.splice(index,1)
+}
+
+localStorage.setItem("cart", JSON.stringify(cart))
+
+displayCart()
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1)
+
+localStorage.setItem("cart", JSON.stringify(cart))
+
+displayCart()
+
+}
+
+function clearCart(){
+
+localStorage.removeItem("cart")
+
+cart = []
+
+displayCart()
+
+}
+
+displayCart()
+
+
+
+</script>
+
+
+</body>
+</html>

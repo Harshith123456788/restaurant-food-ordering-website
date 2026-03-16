@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<nav class="navbar">
+<a href="/">Home</a>
+<a href="/menu">Menu</a>
+<a href="/cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<h1 class="cart-title">Checkout</h1>
+
+<div class="checkout-box">
+
+<form onsubmit="placeOrder(event)">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="text" placeholder="Address" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</div>
+
+<script>
+
+function placeOrder(e){
+
+e.preventDefault()
+
+localStorage.removeItem("cart")
+
+window.location.href="/confirmation"
+
+}
+
+</script>
+
+</body>
+</html>
